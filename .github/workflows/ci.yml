@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run readiness scorer unit tests
+        run: python3 -m unittest discover -s tools/readiness-scorer -v
+
+      - name: Verify sample story bank CLI execution
+        run: python3 tools/readiness-scorer/score_stories.py tools/readiness-scorer/sample_stories.json
+
+      - name: Check Markdown links and no-price policy
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".")
+          md_files = sorted(root.rglob("*.md"))
+          errors = []
+
+          price_re = re.compile(r"\$[0-9]+")
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+
+          for md in md_files:
+              text = md.read_text(encoding="utf-8")
+              for idx, line in enumerate(text.splitlines(), start=1):
+                  if price_re.search(line):
+                      errors.append(f"Price string found in {md}:{idx}: {line.strip()}")
+              for match in link_re.finditer(text):
+                  target = match.group(1).strip()
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  clean_target = target.split("#", 1)[0]
+                  if not clean_target:
+                      continue
+                  resolved = (md.parent / clean_target).resolve()
+                  if not resolved.exists():
+                      errors.append(f"Broken relative link in {md}: {target}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified {len(md_files)} Markdown files: 0 broken relative links, 0 price strings.")
+          PY

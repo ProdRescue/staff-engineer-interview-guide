@@ -1,0 +1,106 @@
+{
+  "candidate_level": "Staff (L6)",
+  "stories": [
+    {
+      "id": "pg16-zero-downtime",
+      "title": "Zero-Downtime PostgreSQL 12 to 16 Migration Across 3 Payment Teams",
+      "teams_involved": 3,
+      "competencies": [
+        "ambiguity_framing",
+        "high_stakes_failure"
+      ],
+      "metrics": [
+        "9-second write pause with 0 dropped transactions across 18,000 peak writes/sec",
+        "41% reduction in peak p99 query latency (190ms to 112ms)",
+        "Autovacuum P1 incidents dropped from 2 per quarter to 0 over 12 months"
+      ],
+      "alternatives_considered": [
+        "In-place pg_upgrade with a 4-hour Sunday maintenance window",
+        "Application-level dual writes across 14 microservices",
+        "Logical replication + PgBouncer cutover + continuous row-checksum parity verification"
+      ],
+      "tradeoff_rationale": "Logical replication preserved our 99.99% SLA and avoided coordinated code changes across 14 services, at the cost of enforcing a DDL freeze window and automating sequence sync.",
+      "alignment_actions": [
+        "Authored migration RFC and secured sign-off from 3 engineering managers and VP of Reliability",
+        "Ran two staging dress rehearsals with replayed production reads and shared parity dashboards weekly"
+      ],
+      "rollback_or_failure_reflection": "Configured 72-hour reverse logical replication back to PG 12 with explicit abort thresholds. Underestimated Reporting team frustration during the 3-week DDL freeze; next time would shorten soak to 10 days after 72h clean parity."
+    },
+    {
+      "id": "monolith-deploy-bottleneck",
+      "title": "Breaking a 75-Minute Monolith Deploy Bottleneck Across 4 Product Teams",
+      "teams_involved": 4,
+      "competencies": [
+        "org_influence",
+        "multiplier_effect"
+      ],
+      "metrics": [
+        "Median PR-to-production deploy time dropped from 75 minutes to 19 minutes",
+        "Deploy failure rate fell from 22% to 4.5%",
+        "Cross-team rollback incidents reduced by 78% over 2 quarters"
+      ],
+      "alternatives_considered": [
+        "Full 18-month microservices rewrite requested initially by leadership",
+        "CI runner hardware upgrade only without addressing module coupling",
+        "Modular monolith with ArchUnit CI guardrails plus targeted extraction of Webhooks"
+      ],
+      "tradeoff_rationale": "Kept ACID transactions intact for core orders while isolating the single subsystem causing 38% of deploy failures, delivering relief in 1 quarter instead of an 18-month rewrite tax.",
+      "alignment_actions": [
+        "Pulled 90 days of CI telemetry to reframe the problem with leadership before proposing solutions",
+        "Paired directly with the most skeptical team first to cut their test cycle by 50% in Week 3"
+      ],
+      "rollback_or_failure_reflection": "Initial strict ArchUnit rules surfaced 60+ legacy violations and stalled Week 2; pivoted to a ratchet allowlist that blocked only new violations while burning down legacy edges incrementally."
+    },
+    {
+      "id": "kill-custom-workflow-engine",
+      "title": "Diplomatically Killing a Proposed In-House Distributed Workflow Engine",
+      "teams_involved": 3,
+      "competencies": [
+        "strategic_no",
+        "executive_disagreement"
+      ],
+      "metrics": [
+        "Redirected ~4 engineer-years of planned platform build into revenue-facing reliability work",
+        "Migrated 11 critical cron/SQS jobs within 8 weeks",
+        "Silent job-drop incidents fell from 6 per quarter to 0"
+      ],
+      "alternatives_considered": [
+        "Build custom distributed workflow engine in-house",
+        "Keep cron + SQS with improved alerting only",
+        "Adopt Temporal behind a thin internal SDK"
+      ],
+      "tradeoff_rationale": "Accepted a modest managed hosting footprint and cluster learning curve to avoid 6-9 months of building durable state-machine internals and permanent on-call burden.",
+      "alignment_actions": [
+        "Met 1:1 with the RFC author before the org review to validate the problem and co-design a 5-day evaluation rubric",
+        "Co-presented a 3-day billing saga spike comparison to the Director focused on opportunity cost"
+      ],
+      "rollback_or_failure_reflection": "Managed cloud security review sat on the critical path for two weeks because Procurement was looped in late; next time would trigger vendor security review alongside the technical spike."
+    },
+    {
+      "id": "multi-region-rate-limiter",
+      "title": "Rolling Out Tiered API Rate Limiting Without Breaking Enterprise Tenants",
+      "teams_involved": 3,
+      "competencies": [
+        "ambiguity_framing",
+        "org_influence",
+        "multiplier_effect"
+      ],
+      "metrics": [
+        "Blocked 3 viral scraper bursts that previously caused 15-minute API brownouts",
+        "Zero false-positive 429s for top-50 enterprise accounts during cutover",
+        "Reduced hot-key Redis CPU saturation from 94% to 28% at peak"
+      ],
+      "alternatives_considered": [
+        "Strict global Redis Lua counters on every endpoint",
+        "Edge-only IP throttling without tenant awareness",
+        "Tiered model: strict Redis for billing/auth + local in-memory token buckets synced async for read endpoints"
+      ],
+      "tradeoff_rationale": "Accepted 5-10% burst drift on read endpoints to eliminate Redis hot-key bottlenecks while keeping strict consistency on abuse- and billing-sensitive mutations.",
+      "alignment_actions": [
+        "Aligned API Platform, Enterprise Support, and Security on a 2-week shadow enforcement phase emitting X-RateLimit-Would-Block telemetry",
+        "Published self-serve quota override runbooks for Support and Solutions Engineers"
+      ],
+      "rollback_or_failure_reflection": "Shadow telemetry caught two legacy enterprise batch integrators polling at 40x documented limits; proactively contacted them to tune backoff before enabling 429 enforcement, avoiding a major escalation."
+    }
+  ]
+}
