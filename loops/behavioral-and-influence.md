@@ -65,4 +65,4 @@ Interviewers at L6 will interrupt your story with sharp probes. Prepare direct, 
 
 ---
 
-*Want 20 behavioral questions answered side-by-side at Weak, Senior, and Staff level—plus a one-evening upgrade kit for tightening existing stories? See [Staff Engineer Behavioral Interview Answers](https://devrimozcay.gumroad.com/l/bzcdg?utm_source=github&utm_medium=readme&utm_campaign=staff-engineer-interview-guide) and the [Staff Behavioral Interview Cram Kit](https://devrimozcay.gumroad.com/l/cgdaci?utm_source=github&utm_medium=readme&utm_campaign=staff-engineer-interview-guide).*
+*Want 20 behavioral questions answered side-by-side at Weak, Senior, and Staff level, plus a one-evening upgrade kit for tightening existing stories? See [Staff Engineer Behavioral Interview Answers](https://store.prodrescueai.com/l/bzcdg?utm_source=github&utm_medium=readme&utm_campaign=staff-engineer-interview-guide) and the [Staff Behavioral Interview Cram Kit](https://store.prodrescueai.com/l/cgdaci?utm_source=github&utm_medium=readme&utm_campaign=staff-engineer-interview-guide).*

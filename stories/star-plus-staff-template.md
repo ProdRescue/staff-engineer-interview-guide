@@ -122,4 +122,4 @@ Put 4 to 6 of your own stories into JSON and run the included readiness scorer:
 python3 tools/readiness-scorer/score_stories.py tools/readiness-scorer/sample_stories.json
 ```
 
-*Need a structured workbook to turn raw project history into 15+ interview-ready behavioral stories? See the [STAR Story Bank for Behavioral Interviews](https://devrimozcay.gumroad.com/l/dsdufp?utm_source=github&utm_medium=readme&utm_campaign=staff-engineer-interview-guide).*
+*Need a structured workbook to turn raw project history into 15+ interview-ready behavioral stories? See the [STAR Story Bank for Behavioral Interviews](https://store.prodrescueai.com/l/dsdufp?utm_source=github&utm_medium=readme&utm_campaign=staff-engineer-interview-guide).*
